@@ -1,0 +1,106 @@
+[
+  {
+    "id": "359b1044-5a90-4d4f-9618-13a53c298fe7",
+    "type": "source",
+    "position": {
+      "x": 644.3100555734184,
+      "y": 159.76405901969477
+    },
+    "data": {
+      "label": "Source"
+    }
+  },
+  {
+    "id": "71553657-d85e-41dc-b347-ea80a152a046",
+    "type": "box",
+    "position": {
+      "x": 844.2269126447974,
+      "y": 268.71349594878103
+    },
+    "data": {
+      "label": "Web Notes"
+    }
+  },
+  {
+    "id": "f41ea872-81be-4b27-a2e0-8efd2da1914c",
+    "type": "note",
+    "position": {
+      "x": 1075.3720950410047,
+      "y": 433.50284267854215
+    },
+    "data": {
+      "label": "NextJS Note",
+      "content": "If things break, remove .next folder\n\n---\n\n<a> ⇒ <Link>\n\nUsage→\n\n```html\n<Link href=\"/about\">\n\t<a>AboutPage</a>\n</Link>\n```\n\n<img> ⇒ <Image>\n\n---\n\n## clsx\n\n```jsx\nimport clsx from 'clsx';\n \nexport default function InvoiceStatus({ status }: { status: string }) {\n  return (\n    <span\n      className={clsx(\n        'inline-flex items-center rounded-full px-2 py-1 text-sm',\n        {\n          'bg-gray-100 text-gray-500': status === 'pending',\n          'bg-green-500 text-white': status === 'paid',\n        },\n      )}\n    >\n    // ...\n)}\n```\n\n---\n\napp → page_name → page.tsx\n\nthis is enough for the **{url_name}/page_name** to work\n\n---\n\n- **public/** – Stores static assets like images and icons.\n- **src/** – Contains the main application source code.\n- **assets/** – Holds reusable static files (images, fonts, etc.).\n- **components/** – Reusable UI components.\n- **hooks/** – Custom React hooks.\n- **layouts/** – Common layout components for pages.\n- **lib/** – Helper libraries or third-party integrations.\n- **pages/** – Next.js routing files and API routes.\n- **services/** – API calls and service logic.\n- **styles/** – Global styles and CSS modules.\n- **utils/** – Utility and helper functions.\n\n---\n\n!image.png\n\n!image.png\n\n---\n\n## Slots\n\nParallel routes are created using named **slots**. Slots are defined with the `@folder` convention. For example, the following file structure defines two slots: `@analytics` and `@team`:\n\nIf one slot is dynamic, all slots at that level must be dynamic. ( [slug] path means dynamic )\n\nAll the subfolders of the main folder that are not slots become childrens under `@children` slot (which is how the layout class gets the children input)\n\n---\n\n## 1) Server-Side Rendering (SSR)\n\nUses `getServerSideProps` (runs on every request)\n\n```jsx\n// pages/ssr.js\n\nexport async function getServerSideProps() {\n  const res = await fetch('https://jsonplaceholder.typicode.com/posts/1');\n  const data = await res.json();\n\n  return {\n    props: { data },\n  };\n}\n\nexport default function SSRPage({ data }) {\n  return (\n    <div>\n      <h1>Server-Side Rendering</h1>\n      <h2>{data.title}</h2>\n      <p>{data.body}</p>\n    </div>\n  );\n}\n```\n\n## 2) Static Page (No Data)\n\nUses automatic static optimization (no data fetching)\n\n```jsx\n// pages/static.js\n\nexport default function StaticPage() {\n  return (\n    <div>\n      <h1>Static Page</h1>\n      <p>This page is generated at build time with no external data.</p>\n    </div>\n  );\n}\n```\n\n## 3) Static Generation with Data (SSG)\n\nUses `getStaticProps` (runs at build time)\n\n```jsx\n// pages/ssg.js\n\nexport async function getStaticProps() {\n  const res = await fetch('https://jsonplaceholder.typicode.com/posts/2');\n  const data = await res.json();\n\n  return {\n    props: { data },\n    revalidate: 60, // optional: ISR (rebuild every 60 seconds)\n  };\n}\n\nexport default function SSGPage({ data }) {\n  return (\n    <div>\n      <h1>Static Generation with Data</h1>\n      <h2>{data.title}</h2>\n      <p>{data.body}</p>\n    </div>\n  );\n}\n```"
+    }
+  },
+  {
+    "id": "c4629353-33f2-4db8-b498-1397babde285",
+    "type": "note",
+    "position": {
+      "x": 749.2496832323475,
+      "y": 422.2726164395067
+    },
+    "data": {
+      "label": "Javascript Notes",
+      "content": "dsfewrfgwef"
+    }
+  },
+  {
+    "id": "d9ab4dba-eb30-49dd-a9b3-916d6042e3cd",
+    "type": "note",
+    "position": {
+      "x": 466.2898642927525,
+      "y": 343.22146450101917
+    },
+    "data": {
+      "label": "Quick Note",
+      "content": "Errors of Humanitydsf"
+    }
+  },
+  {
+    "id": "e845539d-cff7-4221-aeac-71880555127e",
+    "type": "note",
+    "position": {
+      "x": 1697.1785040842813,
+      "y": 176.29259906170324
+    },
+    "data": {
+      "label": "This is my Note Title",
+      "content": "Hallo\nHalloHalloHalloHalloHalloHallo\n\nHallo\nHallo\nHallo\n\n\nHallo\n\nHallo"
+    }
+  },
+  {
+    "id": "4c471a5f-4409-43f3-b3a4-9c0ea5801cba",
+    "type": "box",
+    "position": {
+      "x": 1443.5269195685612,
+      "y": -56.16199602878888
+    },
+    "data": {
+      "label": "Unrelated Notes of Mine"
+    }
+  },
+  {
+    "id": "dcbc1ef2-c91a-47ac-9595-cdbc709894ed",
+    "type": "box",
+    "position": {
+      "x": 1207.1899971819266,
+      "y": 132.9672439822125
+    },
+    "data": {
+      "label": "Add a Title"
+    }
+  },
+  {
+    "id": "7b7d8395-7600-4648-ad9c-0d5e58ed86f7",
+    "type": "note",
+    "position": {
+      "x": 1315.167642551648,
+      "y": 262.7701580968774
+    },
+    "data": {
+      "label": "My ti",
+      "content": "Hell ouweofheoir\nerfreg"
+    }
+  }
+]
