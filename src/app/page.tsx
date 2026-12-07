@@ -27,18 +27,16 @@ export default function Home() {
     const [nodes, setNodes, onNodesChange] = useNodesState<Node>([]);
     const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>([]);
 
-    const isLoaded = useRef(false);
+    const [isLoaded, setLoaded] = useState(false);
 
     useEffect(() => {
-        isLoaded.current = false;
-
         async function loadGraph() {
             const { initialNodes, initialEdges }: { initialNodes: Node[]; initialEdges: Edge[] }
                 = await GetNodeAndEdges(nodesConfigLocation, edgesConfigLocation);
             setNodes(initialNodes);
             setEdges(initialEdges);
 
-            isLoaded.current = true;
+            setLoaded(true);
         }
 
         loadGraph();
@@ -55,12 +53,12 @@ export default function Home() {
     const anchorRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        if (!isLoaded.current) return;
+        if (!isLoaded) return;
         WriteFile(nodesConfigLocation, nodes);
     }, [nodes]);
 
     useEffect(() => {
-        if (!isLoaded.current) return;
+        if (!isLoaded) return;
         WriteFile(edgesConfigLocation, edges)
     }, [edges]);
 
@@ -77,7 +75,6 @@ export default function Home() {
     }, []);
 
   const handleAction = (key: React.Key) => {
-
       if (!rfInstance) return;
 
       const position = rfInstance.screenToFlowPosition({
@@ -153,23 +150,31 @@ export default function Home() {
         </Menu>
       </Popover>
 
+    {
+        isLoaded ?
+            (
+                <ReactFlow
+                    nodes={nodes}
+                    nodeTypes={nodeTypes}
+                    onNodesChange={onNodesChange}
+                    edges={edges}
+                    edgeTypes={edgeTypes}
+                    onEdgesChange={onEdgesChange}
+                    onConnect={onConnect}
+                    onInit={setRfInstance}
+                    fitView
+                    deleteKeyCode={['Backspace', 'Delete']}
+                >
+                    <Background />
+                    {/* <MiniMap /> */}
+                    <Controls />
+                </ReactFlow>
+            )
+            :
+            ""
+    }
 
-  <ReactFlow
-          nodes={nodes}
-          nodeTypes={nodeTypes}
-          onNodesChange={onNodesChange}
-          edges={edges}
-          edgeTypes={edgeTypes}
-          onEdgesChange={onEdgesChange}
-          onConnect={onConnect}
-          onInit={setRfInstance}
-          fitView
-          deleteKeyCode={['Backspace', 'Delete']}
-      >
-        <Background />
-        {/* <MiniMap /> */}
-        <Controls />
-      </ReactFlow>
+
     </div>
   );
 }

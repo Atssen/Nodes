@@ -61,12 +61,12 @@
     "id": "e845539d-cff7-4221-aeac-71880555127e",
     "type": "note",
     "position": {
-      "x": 1697.1785040842813,
-      "y": 176.29259906170324
+      "x": 1721.8638397327948,
+      "y": 205.67990340517173
     },
     "data": {
       "label": "This is my Note Title",
-      "content": "Hallo\nHalloHalloHalloHalloHalloHallo\n\nHallo\nHallo\nHallo\n\n\nHallo\n\nHallo"
+      "content": "Hallo\nHalloHalloHalloHalloHalloHallo\n\nHallo\nHallo\nHallo\n\n\n\nHallo\n\nHallo"
     }
   },
   {
@@ -84,23 +84,22 @@
     "id": "dcbc1ef2-c91a-47ac-9595-cdbc709894ed",
     "type": "box",
     "position": {
-      "x": 1207.1899971819266,
-      "y": 132.9672439822125
+      "x": 1137.8359589313413,
+      "y": 104.75543181248284
     },
     "data": {
       "label": "Add a Title"
     }
   },
   {
-    "id": "7b7d8395-7600-4648-ad9c-0d5e58ed86f7",
+    "id": "cd16727c-face-4222-b156-b81aa9679dd6",
     "type": "note",
     "position": {
-      "x": 1315.167642551648,
-      "y": 262.7701580968774
+      "x": 1374.0289356323287,
+      "y": 250.86002766606288
     },
     "data": {
-      "label": "My ti",
-      "content": "Hell ouweofheoir\nerfreg"
+      "label": "New"
     }
   }
 ]

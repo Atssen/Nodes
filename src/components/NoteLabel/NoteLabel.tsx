@@ -4,8 +4,7 @@ import React, {useEffect, useState} from "react";
 import {useReactFlow} from "@xyflow/react";
 import {UpdateNote} from "@/serverActions/UpdateNote";
 
-// @ts-expect-error nope
-export function NoteLabel({noteId, label}) {
+export function NoteLabel({noteId, label} : {noteId:string, label:string}) {
 
     const storageKey = `note-label-draft-${noteId}`;
 
@@ -15,8 +14,8 @@ export function NoteLabel({noteId, label}) {
         if (typeof window !== "undefined") {
             const saved = localStorage.getItem(storageKey);
             if (saved !== null) return saved;
-            return label ?? "";
         }
+        return label ?? "";
     });
 
     const saveContent = async (valueToSave: string) => {

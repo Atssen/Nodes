@@ -4,6 +4,7 @@ import React, {useEffect, useState} from 'react';
 import {Handle, Position, useNodeConnections, type NodeProps, useReactFlow} from '@xyflow/react';
 import styles from "./CustomNode.module.scss"
 import {useRouter} from "next/navigation";
+import {UpdateNote} from "@/serverActions/UpdateNote";
 
 enum ConnectionTypes {
     Top,
@@ -22,11 +23,48 @@ export function CustomNode({ id, data, type }: NodeProps) {
     const [isEditMode, setEditMode] = useState<boolean>(false);
     const router = useRouter();
 
-    const { updateNodeData } = useReactFlow();
+
+    const storageKey = `note-title-draft-${id}`;
+
+    const [localContent, setLocalContent] = useState<string>();
+
+    useEffect(() => {
+        const saved = localStorage.getItem(storageKey);
+        if (saved === null && data.label !== undefined) {
+            setLocalContent(data.label as string); //WILL FIX
+        }
+    }, [data.label]);
+
+    const saveContent = async (valueToSave: string) => {
+        await UpdateNote(id, valueToSave, true);
+        localStorage.removeItem(storageKey);
+    };
+
+    useEffect(() => {
+        if (localContent === (data.label ?? "")) {
+            localStorage.removeItem(storageKey);
+            return;
+        }
+
+        const timer = setTimeout(() => {
+            saveContent(localContent as string);
+        }, 500);
+
+        return () => clearTimeout(timer);
+    }, [localContent]);
 
     const handleChange = (evt: React.ChangeEvent<HTMLInputElement>) => {
-        updateNodeData(id, { label: evt.target.value });
+        const newValue = evt.target.value;
+        setLocalContent(newValue);
+        localStorage.setItem(storageKey, newValue);
     };
+
+
+    // const { updateNodeData } = useReactFlow();
+    //
+    // const handleChange = (evt: React.ChangeEvent<HTMLInputElement>) => {
+    //     updateNodeData(id, { label: evt.target.value });
+    // };
 
     return (
         <div>
@@ -54,7 +92,7 @@ export function CustomNode({ id, data, type }: NodeProps) {
                                 onBlur={() => setEditMode(false)}
                                 className={`truncate ${type==="source" ? "font-extrabold" : "font-bold"} field-sizing-content nodrag`}
                                 onChange={handleChange}
-                                value={data.label as string}
+                                value={localContent as string}
                             />
                         )
                         :
@@ -64,7 +102,7 @@ export function CustomNode({ id, data, type }: NodeProps) {
                                 className={`truncate ${type=="source" ? "font-extrabold" : "font-bold min-h-2"}`}
                                 onDoubleClick={() => setEditMode(true)}
                             >
-                                {data.label as string}
+                                {localContent as string}
                             </div>
                         )
                 }
